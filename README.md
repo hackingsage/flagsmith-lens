@@ -30,7 +30,7 @@ Flag detection is language-agnostic: any quoted string that exactly matches a fl
 **Requires:** Docker Desktop, Node.js 18+, VS Code 1.85+.
 
 ```bash
-git clone https://github.com/YOUR_GITHUB_USER/flagsmith-lens
+git clone https://github.com/hackingsage/flagsmith-lens
 cd flagsmith-lens
 docker compose up -d            # self-hosted Flagsmith on http://localhost:8000
 npm install && npm run compile

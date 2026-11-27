@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "publisher": "flagsmith-lens",
   "license": "MIT",
-  "repository": { "type": "git", "url": "https://github.com/YOUR_GITHUB_USER/flagsmith-lens" },
+  "repository": { "type": "git", "url": "https://github.com/hackingsage/flagsmith-lens" },
   "engines": { "vscode": "^1.85.0" },
   "categories": ["Other", "Linters"],
   "keywords": ["flagsmith", "feature flags", "feature toggles", "self-hosted", "codelens"],
