@@ -1,0 +1,68 @@
+{
+  "name": "flagsmith-lens",
+  "displayName": "Flagsmith Lens",
+  "description": "See and flip your Flagsmith feature flags without leaving VS Code. Works with self-hosted Flagsmith.",
+  "version": "0.1.0",
+  "publisher": "flagsmith-lens",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/YOUR_GITHUB_USER/flagsmith-lens" },
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other", "Linters"],
+  "keywords": ["flagsmith", "feature flags", "feature toggles", "self-hosted", "codelens"],
+  "main": "./out/extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "commands": [
+      { "command": "flagsmithLens.refresh", "title": "Refresh Flags", "category": "Flagsmith", "icon": "$(refresh)" },
+      { "command": "flagsmithLens.toggle", "title": "Toggle Flag…", "category": "Flagsmith" },
+      { "command": "flagsmithLens.findUnused", "title": "Find Unused Flags", "category": "Flagsmith", "icon": "$(trash)" },
+      { "command": "flagsmithLens.setApiKey", "title": "Set API Key", "category": "Flagsmith", "icon": "$(key)" },
+      { "command": "flagsmithLens.selectProject", "title": "Select Project", "category": "Flagsmith" },
+      { "command": "flagsmithLens.openDashboard", "title": "Open Dashboard", "category": "Flagsmith", "icon": "$(link-external)" }
+    ],
+    "viewsContainers": {
+      "activitybar": [{ "id": "flagsmithLens", "title": "Flagsmith", "icon": "media/flag.svg" }]
+    },
+    "views": {
+      "flagsmithLens": [{ "id": "flagsmithLens.flags", "name": "Feature Flags" }]
+    },
+    "viewsWelcome": [{
+      "view": "flagsmithLens.flags",
+      "contents": "Connect to Flagsmith (cloud or self-hosted).\n[Set API Key](command:flagsmithLens.setApiKey)\nThe API URL is in Settings → Flagsmith Lens. Defaults to http://localhost:8000."
+    }],
+    "menus": {
+      "view/title": [
+        { "command": "flagsmithLens.refresh", "when": "view == flagsmithLens.flags", "group": "navigation@1" },
+        { "command": "flagsmithLens.findUnused", "when": "view == flagsmithLens.flags", "group": "navigation@2" },
+        { "command": "flagsmithLens.openDashboard", "when": "view == flagsmithLens.flags", "group": "navigation@3" },
+        { "command": "flagsmithLens.setApiKey", "when": "view == flagsmithLens.flags", "group": "more" },
+        { "command": "flagsmithLens.selectProject", "when": "view == flagsmithLens.flags", "group": "more" }
+      ]
+    },
+    "configuration": {
+      "title": "Flagsmith Lens",
+      "properties": {
+        "flagsmithLens.apiUrl": { "type": "string", "default": "http://localhost:8000", "description": "Your Flagsmith API URL. Self-hosted: http://localhost:8000. Cloud: https://api.flagsmith.com" },
+        "flagsmithLens.projectId": { "type": "number", "default": 0, "description": "Flagsmith project ID for this workspace. 0 = pick automatically / ask." },
+        "flagsmithLens.protectedEnvironments": { "type": "string", "default": "prod", "description": "Regex (case-insensitive) of environment names that need a confirmation before toggling." },
+        "flagsmithLens.refreshSeconds": { "type": "number", "default": 30, "minimum": 5, "description": "How often to pull flag states from Flagsmith." },
+        "flagsmithLens.codeLens": { "type": "boolean", "default": true, "description": "Show live flag states above lines that reference a flag." },
+        "flagsmithLens.include": { "type": "string", "default": "**/*.{js,jsx,ts,tsx,mjs,cjs,py,go,java,kt,dart,rb,php,cs,swift,vue,svelte}", "description": "Files scanned by Find Unused Flags." },
+        "flagsmithLens.exclude": { "type": "string", "default": "{**/node_modules/**,**/dist/**,**/out/**,**/build/**,**/.git/**,**/vendor/**}", "description": "Files skipped by Find Unused Flags." }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -watch -p .",
+    "test": "tsc -p . && node --test test/core.test.mjs",
+    "package": "vsce package",
+    "seed": "node scripts/seed.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "~1.85.0",
+    "@vscode/vsce": "^3.2.0",
+    "typescript": "^5.6.0"
+  }
+}

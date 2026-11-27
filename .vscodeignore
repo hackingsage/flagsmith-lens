@@ -1,0 +1,12 @@
+src/**
+test/**
+scripts/**
+sample-app/**
+docker-compose.yml
+tsconfig.json
+**/*.map
+.gitignore
+DEMO_SCRIPT.md
+.vscode/**
+.local-admin.txt
+.local-apikey.txt

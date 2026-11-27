@@ -1,0 +1,6 @@
+*.vsix
+.local-admin.txt
+.local-apikey.txt
+node_modules/
+out/
+sample-app/.env
